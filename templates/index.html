@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ICP Lead Scorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f1114;
+        --surface: #181b21;
+        --border: #2a2f3a;
+        --text: #e8eaed;
+        --muted: #9aa0a8;
+        --accent: #6b9ef5;
+        --strong: #3ecf8e;
+        --weak: #e6c35c;
+        --not: #e85d5d;
+        --unknown: #8b919a;
+        --error: #f07178;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        padding: 2rem 1.25rem 3rem;
+      }
+      .wrap {
+        max-width: 32rem;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 1.35rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.25rem;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0 0 1.75rem;
+      }
+      form {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+      }
+      label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
+      }
+      .field {
+        margin-bottom: 1rem;
+      }
+      .field:last-of-type {
+        margin-bottom: 0;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        font: inherit;
+        color: var(--text);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+      input[type="text"]:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(107, 158, 245, 0.2);
+      }
+      button[type="submit"] {
+        margin-top: 1.25rem;
+        width: 100%;
+        padding: 0.65rem 1rem;
+        font: inherit;
+        font-weight: 500;
+        color: #0b0d0f;
+        background: var(--accent);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button[type="submit"]:hover {
+        filter: brightness(1.05);
+      }
+      .err {
+        margin-top: 1.25rem;
+        padding: 0.9rem 1rem;
+        background: rgba(240, 113, 120, 0.12);
+        border: 1px solid rgba(240, 113, 120, 0.35);
+        border-radius: 10px;
+        color: var(--error);
+        font-size: 0.9rem;
+      }
+      .out {
+        margin-top: 1.75rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+      }
+      .out h2 {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin: 0 0 1rem;
+        font-weight: 600;
+      }
+      .score {
+        font-size: 1.75rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.75rem;
+      }
+      .verdict {
+        display: inline-block;
+        font-size: 0.95rem;
+        font-weight: 600;
+        padding: 0.35rem 0.7rem;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+      }
+      .verdict--strong {
+        color: var(--strong);
+        background: rgba(62, 207, 142, 0.12);
+      }
+      .verdict--weak {
+        color: var(--weak);
+        background: rgba(230, 195, 92, 0.12);
+      }
+      .verdict--not {
+        color: var(--not);
+        background: rgba(232, 93, 93, 0.12);
+      }
+      .verdict--unknown {
+        color: var(--unknown);
+        background: rgba(139, 145, 154, 0.12);
+      }
+      .reason {
+        color: var(--text);
+        font-size: 0.95rem;
+        margin: 0;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>ICP lead scorer</h1>
+      <p class="sub">Enter lead details to score against your ICP.</p>
+      <form method="post" action="/">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" value="{{ request.form.get('name', '') }}" />
+        </div>
+        <div class="field">
+          <label for="job_title">Job title</label>
+          <input
+            type="text"
+            id="job_title"
+            name="job_title"
+            value="{{ request.form.get('job_title', '') }}"
+          />
+        </div>
+        <div class="field">
+          <label for="company_name">Company name</label>
+          <input
+            type="text"
+            id="company_name"
+            name="company_name"
+            value="{{ request.form.get('company_name', '') }}"
+          />
+        </div>
+        <div class="field">
+          <label for="company_size">Company size</label>
+          <input
+            type="text"
+            id="company_size"
+            name="company_size"
+            value="{{ request.form.get('company_size', '') }}"
+          />
+        </div>
+        <div class="field">
+          <label for="industry">Industry</label>
+          <input type="text" id="industry" name="industry" value="{{ request.form.get('industry', '') }}" />
+        </div>
+        <div class="field">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location" value="{{ request.form.get('location', '') }}" />
+        </div>
+        <button type="submit">Score lead</button>
+      </form>
+      {% if error %}
+      <div class="err">{{ error }}</div>
+      {% endif %} {% if result %}
+      <section class="out" aria-label="Scoring result">
+        <h2>Result</h2>
+        <div class="score">Score: {{ result.score }} / 10</div>
+        <div class="verdict verdict--{{ result.verdict_class }}">{{ result.verdict }}</div>
+        <p class="reason">{{ result.reason }}</p>
+      </section>
+      {% endif %}
+    </div>
+  </body>
+</html>
